@@ -11,35 +11,23 @@
     <style>
         :root { --bg: #0a0e17; --fg: #e8ecf4; --accent: #f59e0b; --school: #002147; --btn-unpressed: #0f3460; --btn-pressed: #e94560; --border: #1e293b; --danger: #ef4444; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--fg); min-height: 100vh; overflow-x: hidden; transition: 0.5s; }
+        body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--fg); min-height: 100vh; overflow-x: hidden; }
         .bg-grid { position: fixed; inset: 0; z-index: 0; background-image: radial-gradient(ellipse 600px 400px at 20% 30%, rgba(0,33,71,0.15), transparent), radial-gradient(ellipse 500px 500px at 80% 70%, rgba(245,158,11,0.05), transparent), linear-gradient(rgba(30,41,59,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(30,41,59,0.3) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px; }
         .font-display { font-family: 'Orbitron', monospace; }
         .evm-machine { background: linear-gradient(145deg, #1a1a2e, #16213e, #0f3460); border: 3px solid #2a2a4a; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); position: relative; overflow: hidden; }
         .evm-machine::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--school), var(--accent), var(--school)); }
-        .evm-btn { background: var(--btn-unpressed); border: 2px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px 18px; cursor: pointer; width: 100%; text-align: left; transition: all 0.2s; }
+        .evm-btn { background: var(--btn-unpressed); border: 2px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px 18px; cursor: pointer; width: 100%; text-align: left; transition: all 0.2s; color: white; font-weight: bold; }
         .evm-btn:hover { border-color: rgba(245,158,11,0.4); transform: translateY(-1px); }
         .evm-btn:active { background: var(--btn-pressed); transform: scale(0.97); }
-        .party-symbol { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 2px solid rgba(255,255,255,0.15); object-fit: cover; }
-        
         .admin-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 10px; }
         .admin-panel { background: #111827; border: 1px solid var(--border); border-radius: 20px; width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto; padding: 25px; }
-
         .password-input { background: rgba(255,255,255,0.05); border: 2px solid var(--border); border-radius: 12px; padding: 14px 20px; color: var(--fg); width: 100%; outline: none; }
-        
         .btn-primary { background: linear-gradient(135deg, var(--school), #0f3460); color: #fff; padding: 12px 28px; border-radius: 10px; cursor: pointer; font-weight: bold; border: none; }
         .btn-outline { border: 1px solid var(--border); padding: 10px 22px; border-radius: 10px; cursor: pointer; color: white; background: transparent; }
-        
         .toast-container { position: fixed; top: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 10px; }
         .toast { padding: 14px 22px; background: #1e3a5f; color: #93c5fd; border-radius: 12px; display: flex; align-items: center; gap: 10px; font-weight: bold; border: 1px solid #3b82f6; }
-        
         .editor-section { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-        .editor-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; flex-wrap: wrap; }
-        .editor-row input { background: rgba(0,0,0,0.2); border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 5px; }
-        
-        textarea.feedback-box { width: 100%; height: 100px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: white; border-radius: 10px; padding: 15px; font-size: 16px; margin-bottom: 20px; outline: none; }
-
         body.god-mode { background: #000; color: #0f0; }
-        body.god-mode .admin-panel { background: #000; border-color: #0f0; color: #0f0; }
     </style>
 </head>
 <body>
@@ -52,7 +40,7 @@
                 <img src="https://www.narayanagroup.com/assets/images/logo.png" alt="Logo" style="height: 40px; background: white; padding: 2px 5px; border-radius: 4px;">
                 <div>
                     <h1 class="font-display text-sm sm:text-base font-bold tracking-widest text-white">NARAYANA E TECHNO SCHOOL</h1>
-                    <p class="text-xs text-blue-300">Live Secure Sync Active (Local Storage)</p>
+                    <p class="text-xs text-blue-300">Secure Voting System Active</p>
                 </div>
             </div>
             <button onclick="openAdmin()" class="btn-primary text-xs"><i class="fa-solid fa-shield-halved mr-2"></i>ADMIN</button>
@@ -64,46 +52,28 @@
                 <div class="evm-machine p-8 text-center">
                     <i class="fa-solid fa-id-badge text-5xl text-blue-400 mb-4"></i>
                     <h2 class="font-display text-2xl text-white mb-2">EVM LOGIN</h2>
-                    <p class="text-gray-400 text-sm mb-6">Enter Authorized Voting ID.</p>
-                    <input type="text" id="voter-id-input" class="password-input text-center mb-4" placeholder="Enter System ID" onkeydown="if(event.key==='Enter')processLogin()">
+                    <p class="text-gray-400 text-sm mb-6">Enter Admission Number to Vote.</p>
+                    <input type="text" id="voter-id-input" class="password-input text-center mb-4" placeholder="Enter Admission No">
                     <button class="btn-primary w-full" onclick="processLogin()">ACCESS MACHINE</button>
                 </div>
             </div>
 
-            <div id="screen-posts" class="w-full max-w-3xl hidden">
-                <div class="evm-machine p-6 sm:p-10 text-center">
-                    <h2 class="font-display text-2xl text-white mb-6">SELECT A POST</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="posts-container"></div>
-                </div>
-            </div>
-
             <div id="screen-candidates" class="w-full max-w-3xl hidden">
-                <div class="evm-machine p-5 sm:p-8">
-                    <h3 class="font-display text-amber-500 mb-6 text-center text-xl" id="current-post-title"></h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="candidates-container"></div>
-                    <button class="btn-outline mt-8 mx-auto block text-white" onclick="showScreen('posts')">Back</button>
+                <div class="evm-machine p-5 sm:p-10">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-display text-xl text-amber-500" id="current-post-title">POST NAME</h2>
+                        <span class="text-xs text-gray-400" id="step-indicator">Step 1 of 4</span>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4" id="candidates-container"></div>
                 </div>
             </div>
 
-            <div id="screen-feedback" class="w-full max-w-2xl hidden">
-                <div class="evm-machine p-8 text-center">
-                    <h2 class="font-display text-2xl text-white mb-2">FINAL STEP</h2>
-                    <p class="text-emerald-400 text-lg font-bold mb-6" id="selected-candidate-text"></p>
-
-                    <div class="text-left bg-gray-800/40 p-5 rounded-xl border border-gray-700/50 mb-6">
-                        <label class="text-xs text-gray-400 block mb-1">Full Name</label>
-                        <input type="text" id="voter-name" class="password-input mb-4 w-full text-left">
-                        <label class="text-xs text-gray-400 block mb-1">Class</label>
-                        <select id="voter-class" class="password-input w-full text-left"></select>
-                    </div>
-                    
-                    <p class="text-sm text-gray-400 text-left mb-1">Feedback/Description (Optional):</p>
-                    <textarea id="desc-box" class="feedback-box" placeholder="Write here..."></textarea>
-                    
-                    <div class="flex justify-center gap-4">
-                        <button class="btn-primary bg-green-600" onclick="submitVote()">CONFIRM VOTE</button>
-                        <button class="btn-outline" onclick="showScreen('posts')">Cancel</button>
-                    </div>
+            <div id="screen-success" class="w-full max-w-md hidden text-center">
+                <div class="evm-machine p-8">
+                    <i class="fa-solid fa-circle-check text-6xl text-green-500 mb-4"></i>
+                    <h2 class="font-display text-2xl text-white mb-2">VOTE RECORDED</h2>
+                    <p class="text-gray-400 mb-6">Thank you for participating in the election!</p>
+                    <button class="btn-primary w-full" onclick="location.reload()">NEXT VOTER</button>
                 </div>
             </div>
 
@@ -111,11 +81,10 @@
     </div>
 
     <div class="admin-overlay" id="adminOverlay">
-        
         <div class="admin-panel text-center max-w-md" id="passwordScreen">
             <i class="fa-solid fa-lock text-5xl text-blue-500 mb-4"></i>
             <h2 class="font-display text-2xl text-white mb-2">ADMIN LOGIN</h2>
-            <input type="password" id="adminPassword" class="password-input text-center mb-4" placeholder="********" onkeydown="if(event.key==='Enter')verifyPassword()">
+            <input type="password" id="adminPassword" class="password-input text-center mb-4" placeholder="********">
             <button class="btn-primary w-full mb-4" onclick="verifyPassword()">Authenticate</button>
             <button class="btn-outline w-full" onclick="closeAdmin()">Cancel</button>
         </div>
@@ -123,372 +92,189 @@
         <div class="admin-panel hidden" id="adminDashboard">
             <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
                 <h2 class="font-display text-xl text-white">SYSTEM CONTROL</h2>
-                <button class="btn-outline text-red-500" onclick="closeAdmin()"><i class="fa-solid fa-power-off"></i></button>
+                <button class="btn-outline text-red-500" onclick="closeAdmin()"><i class="fa-solid fa-xmark"></i></button>
             </div>
             
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-left">
-                <div class="editor-section m-0 border-blue-500/50">
-                    <h3 class="text-sm font-bold text-blue-400 mb-3">Authorized Voting IDs</h3>
-                    <p class="text-xs text-gray-400 mb-3">System will only accept IDs listed here.</p>
-                    <div id="valid-ids-list" class="flex flex-wrap gap-2 mb-4"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                <div class="editor-section">
+                    <h3 class="text-sm font-bold text-blue-400 mb-3">Admission Management</h3>
+                    <div id="valid-ids-list" class="flex flex-wrap gap-2 mb-4 max-h-32 overflow-y-auto"></div>
                     <div class="flex gap-2">
-                        <input type="text" id="new-valid-id-input" placeholder="Create System ID" class="password-input px-3 py-2 text-sm">
-                        <button class="btn-primary text-xs" style="background:#3b82f6;" onclick="addValidId()">Add</button>
+                        <input type="text" id="new-id-input" placeholder="New Admission No" class="password-input px-3 py-2 text-sm">
+                        <button class="btn-primary text-xs" onclick="addValidId()">Add</button>
                     </div>
                 </div>
 
-                <div class="editor-section m-0 border-purple-500/50">
-                    <h3 class="text-sm font-bold text-purple-400 mb-3">Add New Position</h3>
-                    <div class="flex gap-2">
-                        <input type="text" id="new-post-input" placeholder="Post Name" class="password-input px-3 py-2 text-sm">
-                        <button class="btn-primary text-xs" style="background:#a855f7;" onclick="addNewPost()">Add</button>
-                    </div>
+                <div class="editor-section">
+                    <h3 class="text-sm font-bold text-amber-500 mb-3">Quick Reset</h3>
+                    <button class="btn-outline text-red-500 w-full mb-2 border-red-500" onclick="resetAllVotes()">Clear All Votes</button>
+                    <button class="btn-outline text-purple-400 w-full border-purple-400" onclick="resetSystem()">Factory Reset (Delete Everything)</button>
                 </div>
             </div>
 
-            <div class="editor-section text-left mb-6">
-                <h3 class="text-sm font-bold text-amber-500 mb-3">Manage Classes</h3>
-                <div id="class-list" class="flex flex-wrap gap-2 mb-4"></div>
-                <div class="flex gap-2 max-w-sm">
-                    <input type="text" id="new-class-input" placeholder="Class" class="password-input px-3 py-2 text-sm">
-                    <button class="btn-primary text-xs" onclick="addNewClass()"><i class="fa-solid fa-plus"></i></button>
-                </div>
-            </div>
-
-            <div id="reset-section" class="editor-section text-center">
-                <p class="text-xs text-red-500 mb-2 font-bold">RECOVERY TOOLS</p>
-                <div class="flex flex-wrap justify-center gap-2">
-                    <button class="btn-outline text-xs text-purple-400 border-purple-400" onclick="clearIdUsage()">Reset 8-Use Login History</button>
-                    <button class="btn-outline text-red-500 border-red-500 text-xs" onclick="resetAllVotes()">RESET ALL VOTES TO 0</button>
-                </div>
-            </div>
-            
-            <div id="god-mode-tools" class="hidden editor-section text-center" style="border-color: #0f0;">
-                <h3 class="text-sm font-bold text-green-500 mb-2">⚡ GOD MODE ACTIVE</h3>
-                <p class="text-xs text-green-400 mb-3">You can manually type and edit vote counts.</p>
-                <button class="btn-primary text-xs" style="background: #0f0; color: #000;" onclick="highlightWinners()">Highlight Winners</button>
-            </div>
-
-            <h3 class="font-display text-lg mt-8 mb-4 text-left">ELECTION DATA</h3>
-            <div id="admin-editor-container"></div>
-            
-            <div class="flex gap-4 mt-6 pt-4 border-t border-gray-700">
-                <button class="btn-primary bg-blue-600" onclick="saveAdminChanges()">Save All Changes Live</button>
-            </div>
+            <h3 class="font-display text-lg mt-8 mb-4 text-left">LIVE RESULTS & CANDIDATES</h3>
+            <div id="admin-results-container" class="grid grid-cols-1 gap-4 text-left"></div>
         </div>
     </div>
 
     <script>
-        // Default Local Data Structure (Combined logic from both scripts)
-        const defaultElectionData = {
-            "Head Boy": [{name: "Candidate 1", votes: 0}, {name: "Candidate 2", votes: 0}, {name: "Candidate 3", votes: 0}],
-            "Head Girl": [{name: "Candidate 1", votes: 0}, {name: "Candidate 2", votes: 0}, {name: "Candidate 3", votes: 0}],
-            "Deputy Head Boy": [{name: "Candidate 1", votes: 0}, {name: "Candidate 2", votes: 0}],
-            "Deputy Head Girl": [{name: "Candidate 1", votes: 0}, {name: "Candidate 2", votes: 0}]
+        // --- DATA INITIALIZATION ---
+        const DEFAULT_POSTS = {
+            "Head Boy": ["Candidate A", "Candidate B", "Candidate C"],
+            "Head Girl": ["Candidate X", "Candidate Y", "Candidate Z"],
+            "Deputy Head Boy": ["John Doe", "Jane Smith"],
+            "Deputy Head Girl": ["Alice", "Bob"]
         };
 
-        // Initialize Variables from localStorage or Defaults
-        let electionData = JSON.parse(localStorage.getItem('n_electionData')) || defaultElectionData;
-        let availableClasses = JSON.parse(localStorage.getItem('n_classes')) || ["Class 8", "Class 9", "Class 10", "Class 11", "Class 12"];
-        let validSystemIds = JSON.parse(localStorage.getItem('n_validIds')) || ["1234567", "7654321"];
-        let idUsageTracker = JSON.parse(localStorage.getItem('n_idUsage')) || {};
+        let electionData = JSON.parse(localStorage.getItem("electionData")) || {};
+        let validIds = JSON.parse(localStorage.getItem("validUsers")) || ["123456", "765432"];
+        let adminPass = localStorage.getItem("adminPass") || "123";
+        
+        let currentUser = "";
+        let currentPostIndex = 0;
+        let postsList = [];
 
-        let selectedPost = "";
-        let selectedCandidateIndex = -1;
-        let currentActiveRole = 0;
-        let currentUserId = "";
+        // Initialize empty election data if first time
+        if (Object.keys(electionData).length === 0) {
+            for (let post in DEFAULT_POSTS) {
+                electionData[post] = DEFAULT_POSTS[post].map(name => ({ name, votes: 0 }));
+            }
+            saveData();
+        }
 
-        // Core Functions
-        function saveToLocalStorage() {
-            localStorage.setItem('n_electionData', JSON.stringify(electionData));
-            localStorage.setItem('n_classes', JSON.stringify(availableClasses));
-            localStorage.setItem('n_validIds', JSON.stringify(validSystemIds));
-            localStorage.setItem('n_idUsage', JSON.stringify(idUsageTracker));
+        // --- CORE FUNCTIONS ---
+        function saveData() {
+            localStorage.setItem("electionData", JSON.stringify(electionData));
+            localStorage.setItem("validUsers", JSON.stringify(validIds));
         }
 
         function showToast(msg, type="info") {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
-            let icon = type==="error" ? "fa-xmark-circle text-red-400" : "fa-check-circle text-green-400";
             toast.className = 'toast'; 
-            toast.innerHTML = `<i class="fa-solid ${icon}"></i> ${msg}`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${msg}`;
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 3000);
         }
 
-        function showScreen(id) {
-            ['screen-login', 'screen-posts', 'screen-candidates', 'screen-feedback'].forEach(s => document.getElementById(s).classList.add('hidden'));
-            document.getElementById('screen-' + id).classList.remove('hidden');
-        }
-
-        // Voting Process Logic
         function processLogin() {
-            let idInput = document.getElementById('voter-id-input').value.trim();
-            
-            if (!validSystemIds.includes(idInput)) {
-                return showToast("Invalid Authorization ID!", "error");
-            }
-            
-            let usage = idUsageTracker[idInput] || 0;
-            if (usage >= 8) {
-                return showToast("Usage Limit (8/8) Reached!", "error");
-            }
+            let id = document.getElementById('voter-id-input').value.trim();
+            if (!validIds.includes(id)) return showToast("Invalid Admission Number!", "error");
+            if (localStorage.getItem("voted_" + id)) return showToast("Already Voted!", "error");
 
-            // Successful Login
-            currentUserId = idInput;
-            idUsageTracker[idInput] = usage + 1;
-            saveToLocalStorage();
-
-            document.getElementById('voter-id-input').value = "";
-            renderPosts();
-            showScreen('posts');
-            showToast("Access Granted! (" + idUsageTracker[idInput] + "/8)");
+            currentUser = id;
+            postsList = Object.keys(electionData);
+            currentPostIndex = 0;
+            
+            document.getElementById('screen-login').classList.add('hidden');
+            document.getElementById('screen-candidates').classList.remove('hidden');
+            renderVotingStep();
         }
 
-        function renderPosts() {
-            let container = document.getElementById('posts-container');
-            container.innerHTML = "";
-            for (let post in electionData) {
-                let btn = document.createElement('button');
-                btn.className = 'evm-btn text-white font-bold';
-                btn.innerText = post;
-                btn.onclick = () => openCandidates(post);
-                container.appendChild(btn);
+        function renderVotingStep() {
+            if (currentPostIndex >= postsList.length) {
+                localStorage.setItem("voted_" + currentUser, "true");
+                document.getElementById('screen-candidates').classList.add('hidden');
+                document.getElementById('screen-success').classList.remove('hidden');
+                return;
             }
-        }
 
-        function openCandidates(post) {
-            selectedPost = post;
+            let post = postsList[currentPostIndex];
             document.getElementById('current-post-title').innerText = post.toUpperCase();
+            document.getElementById('step-indicator').innerText = `Post ${currentPostIndex + 1} of ${postsList.length}`;
+            
             let container = document.getElementById('candidates-container');
             container.innerHTML = "";
             
-            electionData[post].forEach((cand, index) => {
+            electionData[post].forEach((cand, idx) => {
                 let btn = document.createElement('button');
-                btn.className = 'evm-btn text-white font-bold';
-                btn.innerText = cand.name;
-                btn.onclick = () => {
-                    selectedCandidateIndex = index;
-                    document.getElementById('selected-candidate-text').innerText = "VOTING FOR: " + cand.name.toUpperCase();
-                    
-                    let sel = document.getElementById('voter-class');
-                    sel.innerHTML = '<option value="">-- Select Class --</option>';
-                    availableClasses.forEach(cls => sel.innerHTML += `<option value="${cls}">${cls}</option>`);
-                    
-                    showScreen('feedback');
-                };
+                btn.className = "evm-btn";
+                btn.innerHTML = `<span>${cand.name}</span> <i class="fa-solid fa-fingerprint float-right opacity-30"></i>`;
+                btn.onclick = () => recordVote(post, idx);
                 container.appendChild(btn);
             });
-            showScreen('candidates');
         }
 
-        function submitVote() {
-            let vName = document.getElementById('voter-name').value.trim();
-            let vClass = document.getElementById('voter-class').value;
-            
-            if (!vName || !vClass) {
-                return showToast("Details Required to Proceed!", "error");
-            }
-            
-            // Record Vote
-            electionData[selectedPost][selectedCandidateIndex].votes += 1;
-            saveToLocalStorage();
-            
-            // Reset form
-            document.getElementById('voter-name').value = '';
-            document.getElementById('desc-box').value = '';
-            
-            showScreen('posts');
-            showToast("Vote Confirmed & Secured!");
+        function recordVote(post, candidateIndex) {
+            electionData[post][candidateIndex].votes++;
+            saveData();
+            currentPostIndex++;
+            renderVotingStep();
         }
 
-        // Admin Panel Logic
+        // --- ADMIN FUNCTIONS ---
         function openAdmin() {
             document.getElementById('adminOverlay').style.display = 'flex';
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminOverlay').style.display = 'none';
             document.getElementById('passwordScreen').classList.remove('hidden');
             document.getElementById('adminDashboard').classList.add('hidden');
         }
 
-        function closeAdmin() { 
-            document.getElementById('adminOverlay').style.display = 'none'; 
-            document.body.classList.remove('god-mode'); 
-            currentActiveRole = 0;
-        }
-
         function verifyPassword() {
             let pass = document.getElementById('adminPassword').value;
-            document.getElementById('adminPassword').value = '';
-            
-            if (pass === "TanishK2012" || pass === "Tanishk") {
-                currentActiveRole = 1; 
-            } else if (pass === "TanishkMax") {
-                if(prompt("🔒 Code 1:") === "2012" && prompt("🔒 Code 2:") === "17") {
-                    currentActiveRole = 3; 
-                    document.body.classList.add('god-mode');
-                } else {
-                    return showToast("God Mode Auth Failed!", "error");
-                }
+            if (pass === adminPass) {
+                document.getElementById('passwordScreen').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                renderAdminView();
             } else {
-                return showToast("Access Denied!", "error");
+                showToast("Access Denied!");
             }
-
-            document.getElementById('passwordScreen').classList.add('hidden');
-            document.getElementById('adminDashboard').classList.remove('hidden');
-            document.getElementById('god-mode-tools').style.display = (currentActiveRole === 3) ? 'block' : 'none';
-            
-            renderValidIdsAdmin();
-            renderClassesAdmin();
-            renderAdminEditor();
         }
 
-        function renderAdminEditor() {
-            let container = document.getElementById('admin-editor-container');
+        function renderAdminView() {
+            // Render ID List
+            let idList = document.getElementById('valid-ids-list');
+            idList.innerHTML = validIds.map(id => `<span class="bg-blue-900/40 border border-blue-500/50 px-2 py-1 rounded text-xs">${id}</span>`).join('');
+
+            // Render Results
+            let container = document.getElementById('admin-results-container');
             container.innerHTML = "";
             for (let post in electionData) {
                 let section = document.createElement('div');
-                section.className = 'editor-section text-left relative';
-                section.innerHTML = `<h4 class="text-blue-400 font-bold mb-4 border-b border-gray-700 pb-2">${post}</h4>`;
-                
-                electionData[post].forEach((cand, index) => {
-                    let row = document.createElement('div');
-                    row.className = 'editor-row';
-                    
-                    let lock = (currentActiveRole === 3) ? "" : "readonly";
-                    let style = (currentActiveRole === 3) ? "class='w-20 font-bold text-green-400'" : "class='w-20 font-bold text-center' style='opacity:0.4; cursor:not-allowed;'";
-
-                    row.innerHTML = `
-                        <input type="text" id="n-${post.replace(/\s+/g, '-')}-${index}" value="${cand.name}" style="flex:1;">
-                        <input type="number" id="v-${post.replace(/\s+/g, '-')}-${index}" value="${cand.votes}" ${lock} ${style}>
-                        <button class="text-red-500 px-2" onclick="removeCandidate('${post}', ${index})"><i class="fa-solid fa-trash"></i></button>
-                    `;
-                    section.appendChild(row);
+                section.className = "editor-section";
+                let html = `<h4 class="text-amber-500 font-bold mb-2">${post}</h4>`;
+                electionData[post].forEach(c => {
+                    html += `<div class="flex justify-between border-b border-white/5 py-1 text-sm">
+                        <span>${c.name}</span>
+                        <span class="font-bold text-blue-400">${c.votes} votes</span>
+                    </div>`;
                 });
-                section.innerHTML += `<button class="text-xs text-blue-300 mt-2" onclick="addCandidate('${post}')">+ Add Candidate</button>`;
+                section.innerHTML = html;
                 container.appendChild(section);
             }
         }
 
-        function saveAdminChanges() {
-            for (let post in electionData) {
-                let safePost = post.replace(/\s+/g, '-');
-                electionData[post].forEach((cand, index) => {
-                    let n = document.getElementById(`n-${safePost}-${index}`);
-                    let v = document.getElementById(`v-${safePost}-${index}`);
-                    if(n) cand.name = n.value;
-                    if(v && !v.readOnly) cand.votes = parseInt(v.value) || 0;
-                });
-            }
-            saveToLocalStorage();
-            showToast("Saved Live Successfully!");
-        }
-
-        function addCandidate(post) {
-            electionData[post].push({name: "New Candidate", votes: 0});
-            saveToLocalStorage();
-            renderAdminEditor();
-        }
-
-        function removeCandidate(post, index) {
-            if(confirm("Delete candidate permanently?")) {
-                electionData[post].splice(index, 1);
-                saveToLocalStorage();
-                renderAdminEditor();
+        function addValidId() {
+            let input = document.getElementById('new-id-input');
+            if (input.value && !validIds.includes(input.value)) {
+                validIds.push(input.value);
+                saveData();
+                input.value = "";
+                renderAdminView();
+                showToast("ID Added");
             }
         }
 
         function resetAllVotes() {
-            if (confirm("Reset ALL Votes to 0? This cannot be undone.")) {
-                for (let post in electionData) electionData[post].forEach(c => c.votes = 0);
-                saveToLocalStorage();
-                renderAdminEditor();
-                showToast("System Reset Successfully!");
-            }
-        }
-
-        function clearIdUsage() {
-            if(confirm("Reset ID History? (Everyone gets 8 uses again)")) {
-                idUsageTracker = {};
-                saveToLocalStorage();
-                showToast("ID Limit Restored!");
-            }
-        }
-
-        function addNewPost() {
-            let n = document.getElementById('new-post-input').value.trim();
-            if(n) { 
-                electionData[n] = [{name: "New Candidate", votes: 0}]; 
-                saveToLocalStorage(); 
-                document.getElementById('new-post-input').value = '';
-                renderAdminEditor();
-                showToast("New Post Created!");
-            }
-        }
-
-        function renderValidIdsAdmin() {
-            let c = document.getElementById('valid-ids-list'); c.innerHTML = '';
-            validSystemIds.forEach((id, i) => c.innerHTML += `<div class="bg-blue-900/50 px-2 py-1 text-xs border border-blue-500/50 rounded font-bold">${id} <button class="text-red-400 ml-2" onclick="removeValidId(${i})">x</button></div>`);
-        }
-        
-        function addValidId() { 
-            let i=document.getElementById('new-valid-id-input'); 
-            let val = i.value.trim().toUpperCase();
-            if(val && !validSystemIds.includes(val)) { 
-                validSystemIds.push(val); 
-                saveToLocalStorage(); 
-                i.value=''; 
-                renderValidIdsAdmin(); 
-            } 
-        }
-        
-        function removeValidId(i) { 
-            validSystemIds.splice(i,1); 
-            saveToLocalStorage(); 
-            renderValidIdsAdmin(); 
-        }
-
-        function renderClassesAdmin() {
-            let c = document.getElementById('class-list'); c.innerHTML = '';
-            availableClasses.forEach((cls, i) => c.innerHTML += `<div class="bg-gray-800 px-2 py-1 text-xs border border-gray-600 rounded">${cls} <button onclick="removeClass(${i})" class="text-red-400 ml-2">x</button></div>`);
-        }
-        
-        function addNewClass() { 
-            let i=document.getElementById('new-class-input'); 
-            if(i.value) { 
-                availableClasses.push(i.value); 
-                saveToLocalStorage(); 
-                i.value=''; 
-                renderClassesAdmin(); 
-            } 
-        }
-        
-        function removeClass(i) { 
-            availableClasses.splice(i,1); 
-            saveToLocalStorage(); 
-            renderClassesAdmin(); 
-        }
-
-        function highlightWinners() {
-            for (let post in electionData) {
-                let maxVotes = -1, winnerIndex = -1;
-                let safePost = post.replace(/\s+/g, '-');
-                
-                electionData[post].forEach((c, i) => { 
-                    if(c.votes > maxVotes) { maxVotes = c.votes; winnerIndex = i; } 
-                });
-                
-                if(winnerIndex > -1 && maxVotes > 0) {
-                    let inputName = document.getElementById(`n-${safePost}-${winnerIndex}`);
-                    if(inputName) {
-                        inputName.style.background = "#0f0";
-                        inputName.style.color = "#000";
-                    }
+            if(confirm("Clear all vote counts?")) {
+                for(let post in electionData) {
+                    electionData[post].forEach(c => c.votes = 0);
                 }
+                saveData();
+                renderAdminView();
+                showToast("Votes Cleared");
             }
-            showToast("Winners Highlighted!");
         }
 
-        // Initialize App UI on load
-        showScreen('login');
+        function resetSystem() {
+            if(confirm("DANGER: This will delete ALL data including candidates and admission numbers.")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
     </script>
 </body>
 </html>
